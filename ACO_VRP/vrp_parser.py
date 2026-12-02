@@ -108,7 +108,7 @@ def parse_sol_file(filepath: str, depot: int = 0) -> list:
             if line.lower().startswith('route'):
                 parts = line.strip().split(':')
                 if len(parts) == 2:
-                    customers = [int(x) - 1 for x in parts[1].split()]
+                    customers = [int(x) for x in parts[1].split()]
                     route = [depot] + customers + [depot]
                     routes.append(route)
     return routes
